@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Danielle — Future Radiation Oncologist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,500&family=Playfair+Display+SC:wght@400;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --clr-bg: #faf6f1;
+      --clr-surface: #fffcf9;
+      --clr-text: #2a1f17;
+      --clr-muted: #6d5d52;
+      --clr-accent: #8a6c2f;
+      --clr-accent-deep: #6b4f1d;
+      --clr-accent-light: #f3ead8;
+      --clr-border: #e5dbd0;
+      --clr-green: #4a7c59;
+      --clr-green-muted: #6b9e7a;
+      --clr-hero-start: #5a3a1a;
+      --clr-hero-mid: #7a5c2e;
+      --clr-hero-end: #96784a;
+      --radius: 10px;
+      --font-body: "Cormorant Garamond", Georgia, serif;
+      --font-script: "Great Vibes", cursive;
+      --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--clr-bg);
+      color: var(--clr-text);
+      line-height: 1.75;
+      min-height: 100vh;
+      font-size: 17px;
+    }
+
+    /* ═══════════════════════════════════════
+       LEAF BORDERS
+       ═══════════════════════════════════════ */
+    .leaf-border {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: 48px;
+      z-index: 10;
+      pointer-events: none;
+    }
+    .leaf-border.left { left: 0; }
+    .leaf-border.right { right: 0; }
+    .leaf-border svg { width: 100%; height: 100%; }
+
+    /* ═══════════════════════════════════════
+       HERO
+       ═══════════════════════════════════════ */
+    .hero {
+      background: #f7f0e6;
+      color: var(--clr-text);
+      padding: 5rem 2rem 4.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Large faint botanical watermark behind hero content */
+    .hero-watermark {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 420px;
+      height: 420px;
+      opacity: 0.06;
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      height: 44px;
+      background: var(--clr-bg);
+      clip-path: ellipse(52% 100% at 50% 100%);
+    }
+
+    /* Thin decorative line above and below hero text */
+    .hero-rule {
+      width: 48px;
+      height: 1px;
+      background: var(--clr-accent);
+      opacity: 0.3;
+      margin: 0 auto;
+      border: none;
+    }
+
+    .hero-emblem {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 1.25rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-family: var(--font-script);
+      font-size: 4.2rem;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      margin-bottom: 0.5rem;
+      line-height: 1.15;
+      color: var(--clr-text);
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero .tagline {
+      font-family: var(--font-ui);
+      font-size: 0.7rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--clr-muted);
+      margin-bottom: 1.1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero .subtitle {
+      font-family: var(--font-body);
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--clr-muted);
+      font-weight: 400;
+      max-width: 380px;
+      margin: 0 auto;
+      line-height: 1.6;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ═══════════════════════════════════════
+       MAIN CONTENT
+       ═══════════════════════════════════════ */
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 2.75rem 1.5rem 3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── Cards ── */
+    .card {
+      background: var(--clr-surface);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius);
+      padding: 1.75rem 2rem;
+      display: flex;
+      gap: 1.35rem;
+      align-items: flex-start;
+      transition: box-shadow 0.3s ease, transform 0.3s ease;
+    }
+
+    .card:hover {
+      box-shadow: 0 8px 32px rgba(42, 31, 23, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .card-icon {
+      flex-shrink: 0;
+      width: 46px;
+      height: 46px;
+      margin-top: 0.1rem;
+    }
+
+    .card-body { flex: 1; }
+
+    .card-label {
+      display: inline-block;
+      font-family: var(--font-ui);
+      font-size: 0.6rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--clr-accent-deep);
+      background: var(--clr-accent-light);
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.55rem;
+    }
+
+    .card h2 {
+      font-family: var(--font-body);
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      color: var(--clr-text);
+      letter-spacing: 0.01em;
+    }
+
+    .card p {
+      color: var(--clr-muted);
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    .card .note {
+      margin-top: 0.55rem;
+      font-size: 0.88rem;
+      color: var(--clr-accent);
+      font-style: italic;
+    }
+
+    /* ── Divider ── */
+    .divider {
+      text-align: center;
+      padding: 0.15rem 0;
+      line-height: 0;
+    }
+
+    .divider svg {
+      width: 24px;
+      height: 24px;
+      opacity: 0.28;
+    }
+
+    /* ═══════════════════════════════════════
+       FOOTER
+       ═══════════════════════════════════════ */
+    footer {
+      text-align: center;
+      padding: 1.5rem 1.5rem 2.5rem;
+      font-family: var(--font-ui);
+      font-size: 0.75rem;
+      color: var(--clr-muted);
+      letter-spacing: 0.04em;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ═══════════════════════════════════════
+       RESPONSIVE
+       ═══════════════════════════════════════ */
+    @media (max-width: 640px) {
+      .leaf-border { width: 24px; }
+      .hero { padding: 4rem 1.25rem 3.25rem; }
+      .hero h1 { font-size: 3.2rem; }
+      .container { padding: 2rem 1rem 2.5rem; }
+      .card { padding: 1.35rem 1.25rem; gap: 1rem; }
+      .card-icon { width: 38px; height: 38px; }
+    }
+
+    @media (max-width: 420px) {
+      .leaf-border { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ Leaf borders ═══ -->
+  <div class="leaf-border left">
+    <svg viewBox="0 0 48 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <path id="lf" d="M0,0 Q5,-3 11,2 Q14,8 9,14 Q5,10 0,0Z"/>
+      </defs>
+      <!-- Vine -->
+      <path d="M24,0 Q22,50 24,100 Q26,150 24,200 Q22,250 24,300 Q26,350 24,400 Q22,450 24,500 Q26,550 24,600 Q22,650 24,700 Q26,750 24,800 Q22,850 24,900" fill="none" stroke="#4a7c59" stroke-width="1.2" opacity="0.18"/>
+      <g fill="#4a7c59" opacity="0.16">
+        <use href="#lf" transform="translate(18,40) scale(1) rotate(-15)"/>
+        <use href="#lf" transform="translate(15,105) scale(0.85) rotate(12)"/>
+        <use href="#lf" transform="translate(20,175) scale(1.05) rotate(-28)"/>
+        <use href="#lf" transform="translate(16,250) scale(0.9) rotate(8)"/>
+        <use href="#lf" transform="translate(21,320) scale(1.1) rotate(-18)"/>
+        <use href="#lf" transform="translate(17,400) scale(0.88) rotate(22)"/>
+        <use href="#lf" transform="translate(20,470) scale(1) rotate(-12)"/>
+        <use href="#lf" transform="translate(15,545) scale(1.05) rotate(15)"/>
+        <use href="#lf" transform="translate(22,620) scale(0.92) rotate(-25)"/>
+        <use href="#lf" transform="translate(17,695) scale(1.08) rotate(10)"/>
+        <use href="#lf" transform="translate(20,770) scale(0.9) rotate(-20)"/>
+        <use href="#lf" transform="translate(16,845) scale(1) rotate(6)"/>
+      </g>
+      <g fill="#6b9e7a" opacity="0.1">
+        <circle cx="27" cy="70" r="1.8"/><circle cx="20" cy="215" r="1.5"/>
+        <circle cx="26" cy="360" r="1.8"/><circle cx="19" cy="505" r="1.5"/>
+        <circle cx="25" cy="650" r="1.8"/><circle cx="20" cy="800" r="1.5"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="leaf-border right">
+    <svg viewBox="0 0 48 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <path id="lr" d="M11,0 Q6,-3 0,2 Q-3,8 2,14 Q6,10 11,0Z"/>
+      </defs>
+      <path d="M24,0 Q26,50 24,100 Q22,150 24,200 Q26,250 24,300 Q22,350 24,400 Q26,450 24,500 Q22,550 24,600 Q26,650 24,700 Q22,750 24,800 Q26,850 24,900" fill="none" stroke="#4a7c59" stroke-width="1.2" opacity="0.18"/>
+      <g fill="#4a7c59" opacity="0.16">
+        <use href="#lr" transform="translate(22,60) scale(1) rotate(15)"/>
+        <use href="#lr" transform="translate(26,130) scale(0.85) rotate(-12)"/>
+        <use href="#lr" transform="translate(20,200) scale(1.05) rotate(28)"/>
+        <use href="#lr" transform="translate(25,275) scale(0.9) rotate(-8)"/>
+        <use href="#lr" transform="translate(21,350) scale(1.1) rotate(18)"/>
+        <use href="#lr" transform="translate(26,425) scale(0.88) rotate(-22)"/>
+        <use href="#lr" transform="translate(22,500) scale(1) rotate(12)"/>
+        <use href="#lr" transform="translate(27,575) scale(1.05) rotate(-15)"/>
+        <use href="#lr" transform="translate(21,650) scale(0.92) rotate(25)"/>
+        <use href="#lr" transform="translate(26,725) scale(1.08) rotate(-10)"/>
+        <use href="#lr" transform="translate(22,800) scale(0.9) rotate(20)"/>
+        <use href="#lr" transform="translate(27,870) scale(1) rotate(-6)"/>
+      </g>
+      <g fill="#6b9e7a" opacity="0.1">
+        <circle cx="21" cy="95" r="1.5"/><circle cx="28" cy="240" r="1.8"/>
+        <circle cx="22" cy="385" r="1.5"/><circle cx="27" cy="535" r="1.8"/>
+        <circle cx="21" cy="680" r="1.5"/><circle cx="27" cy="830" r="1.8"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- ═══ Hero ═══ -->
+  <header class="hero">
+    <!-- Large faint botanical watermark -->
+    <div class="hero-watermark">
+      <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" fill="none">
+        <!-- Large background leaf shape -->
+        <path d="M200,20 C200,20 320,100 320,220 C320,310 270,370 200,370 C130,370 80,310 80,220 C80,100 200,20 200,20Z" fill="#4a7c59" stroke="#4a7c59" stroke-width="2"/>
+        <!-- Central vein -->
+        <path d="M200,50 L200,350" stroke="#2a5a3a" stroke-width="2.5"/>
+        <!-- Branching veins -->
+        <path d="M200,90 Q160,75 120,70" stroke="#2a5a3a" stroke-width="1.5" fill="none"/>
+        <path d="M200,90 Q240,75 280,70" stroke="#2a5a3a" stroke-width="1.5" fill="none"/>
+        <path d="M200,140 Q150,130 105,135" stroke="#2a5a3a" stroke-width="1.5" fill="none"/>
+        <path d="M200,140 Q250,130 295,135" stroke="#2a5a3a" stroke-width="1.5" fill="none"/>
+        <path d="M200,190 Q148,185 100,195" stroke="#2a5a3a" stroke-width="1.5" fill="none"/>
+        <path d="M200,190 Q252,185 300,195" stroke="#2a5a3a" stroke-width="1.5" fill="none"/>
+        <path d="M200,240 Q155,238 115,250" stroke="#2a5a3a" stroke-width="1.3" fill="none"/>
+        <path d="M200,240 Q245,238 285,250" stroke="#2a5a3a" stroke-width="1.3" fill="none"/>
+        <path d="M200,290 Q165,290 135,305" stroke="#2a5a3a" stroke-width="1" fill="none"/>
+        <path d="M200,290 Q235,290 265,305" stroke="#2a5a3a" stroke-width="1" fill="none"/>
+      </svg>
+    </div>
+
+    <!-- Sprouting seedling emblem -->
+    <div class="hero-emblem">
+      <svg viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg" fill="none">
+        <!-- Stem -->
+        <path d="M36,62 C36,62 36,42 36,36 C36,30 34,26 36,22" stroke="#4a7c59" stroke-width="2" stroke-linecap="round"/>
+        <!-- Left leaf -->
+        <path d="M36,36 C36,36 22,30 18,22 C14,14 20,8 28,12 C36,16 36,28 36,36Z" fill="#4a7c59" opacity="0.7"/>
+        <path d="M36,36 Q27,24 22,17" stroke="#3a6648" stroke-width="0.8" opacity="0.5"/>
+        <!-- Right leaf (slightly higher, asymmetric) -->
+        <path d="M36,28 C36,28 50,22 54,14 C58,6 52,2 44,6 C36,10 36,22 36,28Z" fill="#5a9a6a" opacity="0.65"/>
+        <path d="M36,28 Q46,16 50,10" stroke="#4a8a5a" stroke-width="0.8" opacity="0.5"/>
+        <!-- Small unfurling leaf at top -->
+        <path d="M36,22 C36,22 40,16 44,14" stroke="#5a9a6a" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+        <!-- Soil / ground line -->
+        <ellipse cx="36" cy="63" rx="12" ry="3" fill="#8a6c2f" opacity="0.3"/>
+        <!-- Tiny roots hint -->
+        <path d="M36,63 Q32,66 30,68" stroke="#8a6c2f" stroke-width="0.8" stroke-linecap="round" opacity="0.2"/>
+        <path d="M36,63 Q40,67 42,68" stroke="#8a6c2f" stroke-width="0.8" stroke-linecap="round" opacity="0.2"/>
+      </svg>
+    </div>
+
+    <h1>Danielle</h1>
+    <p class="tagline">Richmond, Virginia</p>
+    <hr class="hero-rule">
+    <p class="subtitle">Compassion, science, and service.</p>
+  </header>
+
+  <!-- ═══ Content ═══ -->
+  <main class="container">
+
+    <!-- Specialty -->
+    <section class="card">
+      <div class="card-icon">
+        <!-- Elegant radiation/orbits icon -->
+        <svg viewBox="0 0 46 46" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="23" cy="23" r="3" fill="var(--clr-accent)"/>
+          <ellipse cx="23" cy="23" rx="19" ry="6.5" fill="none" stroke="var(--clr-accent)" stroke-width="1" opacity="0.35"/>
+          <ellipse cx="23" cy="23" rx="19" ry="6.5" fill="none" stroke="var(--clr-accent)" stroke-width="1" opacity="0.35" transform="rotate(60,23,23)"/>
+          <ellipse cx="23" cy="23" rx="19" ry="6.5" fill="none" stroke="var(--clr-accent)" stroke-width="1" opacity="0.35" transform="rotate(120,23,23)"/>
+          <circle cx="23" cy="23" r="9" fill="none" stroke="var(--clr-accent)" stroke-width="0.6" opacity="0.15"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <span class="card-label">Specialty</span>
+        <h2>Radiation Oncology</h2>
+        <p>At the intersection of patient care and medical innovation — with the privilege of time to walk alongside patients through their most vulnerable moments.</p>
+      </div>
+    </section>
+
+    <div class="divider">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12,2 Q12,2 17,9 Q20,14 18,18 Q16,22 12,22 Q8,22 6,18 Q4,14 7,9 Q12,2 12,2Z" fill="#4a7c59"/>
+        <line x1="12" y1="8" x2="12" y2="20" stroke="#faf6f1" stroke-width="0.7" opacity="0.4"/>
+        <path d="M12,13 Q9,11 8,10" stroke="#faf6f1" stroke-width="0.5" fill="none" opacity="0.35"/>
+        <path d="M12,16 Q15,14 16,13" stroke="#faf6f1" stroke-width="0.5" fill="none" opacity="0.35"/>
+      </svg>
+    </div>
+
+    <!-- Research -->
+    <section class="card">
+      <div class="card-icon">
+        <!-- Podium / presentation icon -->
+        <svg viewBox="0 0 46 46" xmlns="http://www.w3.org/2000/svg">
+          <!-- Podium base -->
+          <rect x="11" y="28" width="24" height="3" rx="1.5" fill="var(--clr-accent)" opacity="0.6"/>
+          <rect x="15" y="31" width="16" height="2" rx="1" fill="var(--clr-accent)" opacity="0.35"/>
+          <!-- Legs -->
+          <line x1="17" y1="33" x2="14" y2="40" stroke="var(--clr-accent)" stroke-width="1.3" stroke-linecap="round" opacity="0.5"/>
+          <line x1="29" y1="33" x2="32" y2="40" stroke="var(--clr-accent)" stroke-width="1.3" stroke-linecap="round" opacity="0.5"/>
+          <!-- Person silhouette -->
+          <circle cx="23" cy="12" r="4" fill="var(--clr-accent)" opacity="0.55"/>
+          <path d="M23,16 L23,27" stroke="var(--clr-accent)" stroke-width="1.5" stroke-linecap="round" opacity="0.55"/>
+          <path d="M23,19 L17,23" stroke="var(--clr-accent)" stroke-width="1.3" stroke-linecap="round" opacity="0.45"/>
+          <path d="M23,19 L29,23" stroke="var(--clr-accent)" stroke-width="1.3" stroke-linecap="round" opacity="0.45"/>
+          <!-- Small star accent -->
+          <circle cx="35" cy="10" r="1.2" fill="var(--clr-accent)" opacity="0.3"/>
+          <circle cx="10" cy="14" r="0.9" fill="var(--clr-accent)" opacity="0.2"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <span class="card-label">Research</span>
+        <h2>Research Presenter</h2>
+        <p>Selected to present cervical cancer research on a national stage at the American College of Radiation Oncology Summit — a formative experience that deepened my resolve to advance the field.</p>
+      </div>
+    </section>
+
+    <div class="divider">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12,2 Q12,2 17,9 Q20,14 18,18 Q16,22 12,22 Q8,22 6,18 Q4,14 7,9 Q12,2 12,2Z" fill="#4a7c59"/>
+        <line x1="12" y1="8" x2="12" y2="20" stroke="#faf6f1" stroke-width="0.7" opacity="0.4"/>
+        <path d="M12,13 Q9,11 8,10" stroke="#faf6f1" stroke-width="0.5" fill="none" opacity="0.35"/>
+        <path d="M12,16 Q15,14 16,13" stroke="#faf6f1" stroke-width="0.5" fill="none" opacity="0.35"/>
+      </svg>
+    </div>
+
+    <!-- Volunteerism -->
+    <section class="card">
+      <div class="card-icon">
+        <!-- Hands cradling heart -->
+        <svg viewBox="0 0 46 46" xmlns="http://www.w3.org/2000/svg">
+          <path d="M23,17 C23,13 19.5,10 16.5,10 C13.5,10 11,13 11,16 C11,23 23,29 23,29 C23,29 35,23 35,16 C35,13 32.5,10 29.5,10 C26.5,10 23,13 23,17Z" fill="var(--clr-accent)" opacity="0.45"/>
+          <!-- Open hands -->
+          <path d="M6,32 Q10,28 15,30 Q19,31 23,35 Q27,31 31,30 Q36,28 40,32" stroke="var(--clr-accent)" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.55"/>
+          <path d="M10,35 Q15,37 23,38 Q31,37 36,35" stroke="var(--clr-accent)" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.3"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <span class="card-label">Service</span>
+        <h2>Volunteerism</h2>
+        <p>Dedicating time, effort, and resources to those who need it most — especially the elderly in nursing homes. Not an afterthought, but a calling.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>&copy; 2026 Danielle</footer>
+
+</body>
+</html>
